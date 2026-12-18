@@ -1,26 +1,25 @@
-/* Product data: the "database" of the store. */
+
+/* Product data: the database of the store. */
 
 function makeProduct(id, name, category, price, discount, rating, image, description, extra) {
   return {
     id: id,
     name: name,
     category: category,
-    price: price,        // original price in EGP
-    discount: discount,  // percentage, 0 means no discount
-    rating: rating,      // out of 5
-    image: "images/products/" + image + ".jpg",
+    price: price,
+    discount: discount,
+    rating: rating,
+    image: image + ".jpg",
     images: [
-      "images/products/" + image + ".jpg",
-      "images/products/" + image + "-2.jpg",
-      "images/products/" + image + "-3.jpg"
+      image + ".jpg",
+      image + "-2.jpg",
+      image + "-3.jpg"
     ],
     description: description,
     featured: extra === "featured",
     bestSeller: extra === "best"
   };
 }
-
-
 
 const PRODUCTS = [
   makeProduct(1, "Apple iPhone 18 Pro 256GB", "Phones & Tablets", 119999, 2, 4.9, "smartphone", "Apple's latest flagship smartphone featuring the A20 Pro chip, advanced triple-camera system, ProMotion display, premium titanium design and next-generation iOS experience.", "featured"),
@@ -43,15 +42,13 @@ const PRODUCTS = [
   makeProduct(18, "Kimjaly 5mm Yoga Mat", "Sports", 1999, 0, 4.6, "yogamat", "Comfortable 5mm exercise mat featuring a non-slip surface, supportive cushioning and lightweight construction, ideal for yoga, stretching and home fitness.", "")
 ];
 
-
-
 const CATEGORIES = [
-  { name: "Phones & Tablets", image: "images/products/smartphone.jpg" },
-  { name: "Electronics", image: "images/products/laptop.jpg" },
-  { name: "Fashion", image: "images/products/tshirt.jpg" },
-  { name: "Home & Kitchen", image: "images/products/blender.jpg" },
-  { name: "Beauty", image: "images/products/perfume.jpg" },
-  { name: "Sports", image: "images/products/football.jpg" }
+  { name: "Phones & Tablets", image: "smartphone.jpg" },
+  { name: "Electronics", image: "laptop.jpg" },
+  { name: "Fashion", image: "tshirt.jpg" },
+  { name: "Home & Kitchen", image: "blender.jpg" },
+  { name: "Beauty", image: "perfume.jpg" },
+  { name: "Sports", image: "football.jpg" }
 ];
 
 function findProduct(id) {
@@ -60,7 +57,6 @@ function findProduct(id) {
   });
 }
 
-/* Price after discount */
 function finalPrice(product) {
   return Math.round(product.price * (1 - product.discount / 100));
 }
@@ -69,8 +65,6 @@ function formatPrice(value) {
   return "EGP " + value.toLocaleString("en-US");
 }
 
-/* Real photos: put laptop.jpg (and optionally laptop-2.jpg, laptop-3.jpg) in images/products.
- 
 /* Automatic image format detection */
 document.addEventListener("error", function (event) {
   const img = event.target;
@@ -85,7 +79,6 @@ document.addEventListener("error", function (event) {
 
   const basePath = match[1];
   const currentExt = match[2].toLowerCase();
-
   const extensions = ["jpg", "jpeg", "png", "webp", "svg"];
 
   const tried = img.dataset.triedExtensions
@@ -105,7 +98,6 @@ document.addEventListener("error", function (event) {
     return;
   }
 
-  // Hide thumbnail if no image format exists
   const thumbnail = img.closest(".thumbnails button");
 
   if (thumbnail) {
@@ -113,5 +105,4 @@ document.addEventListener("error", function (event) {
   } else {
     img.style.visibility = "hidden";
   }
-
 }, true);
