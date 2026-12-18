@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | SkyMart</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36">SkyMart</a>
+      <form class="search-form" action="products.html" method="get" role="search">
+        <input type="search" name="search" placeholder="Search for products..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active" aria-current="page">Products</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count">0</span></a></li>
+          <li id="account-links"><a href="login.html">Login</a> / <a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>All Products</h1>
+    <section class="toolbar" aria-label="Search, filter and sort">
+      <label>Search
+        <input type="search" id="name-search" placeholder="Product name">
+      </label>
+      <label>Category
+        <select id="category-filter"><option value="all">All categories</option></select>
+      </label>
+      <label>Sort by
+        <select id="sort-price">
+          <option value="default">Default</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </label>
+    </section>
+    <p id="results-count" class="muted" aria-live="polite"></p>
+    <div id="product-list" class="product-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>SkyMart</h3>
+        <p>A student e-commerce project. Orders and payments are simulated.</p>
+      </section>
+      <section>
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="register.html">Create Account</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Contact Us</h3>
+        <address>
+          Cairo, Egypt<br>
+          <a href="mailto:support@skymart.example">support@skymart.example</a><br>
+          Phone: 0100 000 0000
+        </address>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 SkyMart &middot; Created by <strong>Ziad Morsy</strong> &amp; <strong>Momen Gamal</strong></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

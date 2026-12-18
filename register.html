@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | SkyMart</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36">SkyMart</a>
+      <form class="search-form" action="products.html" method="get" role="search">
+        <input type="search" name="search" placeholder="Search for products..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count">0</span></a></li>
+          <li id="account-links"><a href="login.html">Login</a> / <a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="register-form" class="card auth" novalidate>
+      <h1>Create Account</h1>
+      <p id="form-message" class="message hidden" role="alert"></p>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name">
+          <small class="error" id="fullName-error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <small class="error" id="email-error"></small>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+          <small class="error" id="phone-error"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password">
+          <small class="error" id="password-error"></small>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+          <small class="error" id="confirmPassword-error"></small>
+        </div>
+      <button type="submit" class="btn block">Register</button>
+      <p class="muted">Already registered? <a href="login.html">Login</a></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>SkyMart</h3>
+        <p>A student e-commerce project. Orders and payments are simulated.</p>
+      </section>
+      <section>
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="register.html">Create Account</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Contact Us</h3>
+        <address>
+          Cairo, Egypt<br>
+          <a href="mailto:support@skymart.example">support@skymart.example</a><br>
+          Phone: 0100 000 0000
+        </address>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 SkyMart &middot; Created by <strong>Ziad Morsy</strong> &amp; <strong>Momen Gamal</strong></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>
